@@ -10,7 +10,7 @@ import { CalendarOff, Clock, FileText, PlusCircle, CheckCircle2, AlertCircle } f
 
 export function EmployeeDashboardStub() {
   const { t } = useLanguage();
-  const { currentUser } = useUserRole();
+  const { currentUser, setActiveNav } = useUserRole();
 
   const mockRecentRequests = [
     {
@@ -55,14 +55,14 @@ export function EmployeeDashboardStub() {
           </p>
         </div>
         <div className="flex items-center gap-2.5 shrink-0">
-          <Button
+          <Button onClick={() => setActiveNav('overtime-create')}
             variant="outline"
             className="border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white dark:border-white/30"
           >
             <Clock className="h-4 w-4 mr-1.5" />
             {t('dashboard.empQuickActionOt')}
           </Button>
-          <Button
+          <Button onClick={() => setActiveNav('leave-create')}
             variant="primary"
             className="bg-white text-blue-700 hover:bg-blue-50 shadow-md font-semibold"
           >
@@ -171,7 +171,7 @@ export function EmployeeDashboardStub() {
               Theo dõi tiến trình phê duyệt nhiều cấp của các đơn bạn đã nộp
             </CardDescription>
           </div>
-          <Button variant="ghost" size="sm" className="text-xs text-blue-600">
+          <Button onClick={() => setActiveNav('leave-my')} variant="ghost" size="sm" className="text-xs text-blue-600">
             {t('common.viewAll')}
           </Button>
         </CardHeader>
